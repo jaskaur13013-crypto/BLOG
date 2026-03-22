@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jasmeet's Blog</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink: #ec4899;
+      --orange: #f97316;
+      --blue: #0ea5e9;
+      --navy: #0f172a;
+      --slate: #334155;
+      --muted: #64748b;
+      --light: #94a3b8;
+      --border: #e2e8f0;
+      --bg: #f4f6fb;
+      --white: #ffffff;
+      --grad: linear-gradient(135deg, #f97316, #ec4899);
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.93);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .header-inner {
+      max-width: 1200px; margin: 0 auto;
+      padding: 0 28px; height: 62px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none; }
+    .brand-mark {
+      width: 32px; height: 32px;
+      background: var(--grad);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 16px; font-weight: 800;
+    }
+    .brand-name { font-size: 20px; font-weight: 700; letter-spacing: -0.03em; color: var(--navy); }
+    .nav { display: flex; align-items: center; gap: 10px; }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      background: var(--grad); color: #fff; border: none;
+      padding: 9px 20px; font-size: 13px; font-weight: 600;
+      border-radius: 9px; cursor: pointer; font-family: 'DM Sans', sans-serif;
+      box-shadow: 0 2px 10px rgba(236,72,153,0.35);
+      transition: opacity .18s, transform .18s, box-shadow .18s;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 4px 18px rgba(236,72,153,0.45); }
+
+    .btn-ghost {
+      background: #fff; color: var(--slate); border: 1px solid var(--border);
+      padding: 8px 17px; font-size: 13px; font-weight: 600;
+      border-radius: 9px; cursor: pointer; font-family: 'DM Sans', sans-serif;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      transition: background .18s, border-color .18s;
+    }
+    .btn-ghost:hover { background: #f8fafc; border-color: #cbd5e1; }
+
+    .btn-danger {
+      background: #fff5f5; color: #ef4444; border: 1px solid #fecaca;
+      padding: 8px 17px; font-size: 13px; font-weight: 600;
+      border-radius: 9px; cursor: pointer; font-family: 'DM Sans', sans-serif;
+      transition: background .18s;
+    }
+    .btn-danger:hover { background: #fee2e2; }
+
+    /* ── MAIN LAYOUT ── */
+    main { max-width: 1200px; margin: 0 auto; padding: 36px 28px; }
+
+    .listing-layout { display: grid; grid-template-columns: 240px 1fr; gap: 36px; }
+
+    /* ── SIDEBAR ── */
+    .sidebar { position: sticky; top: 78px; align-self: start; display: flex; flex-direction: column; gap: 16px; }
+    .side-section {
+      background: #fff; border-radius: 14px; padding: 18px 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04);
+    }
+    .side-title {
+      font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--orange); font-weight: 700; margin-bottom: 12px; font-family: 'DM Mono', monospace;
+    }
+    .search-input {
+      width: 100%; background: #fff; border: 1px solid var(--border); color: var(--navy);
+      padding: 9px 13px; font-size: 13px; border-radius: 9px; outline: none;
+      font-family: 'DM Sans', sans-serif; font-weight: 500;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05); transition: border-color .18s, box-shadow .18s;
+    }
+    .search-input:focus { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(236,72,153,0.12); }
+    .search-input::placeholder { color: #cbd5e1; }
+
+    .tag-btn {
+      display: flex; justify-content: space-between; align-items: center; width: 100%;
+      background: transparent; color: var(--muted); border: none; padding: 7px 8px;
+      font-size: 13px; font-weight: 500; cursor: pointer; text-align: left;
+      font-family: 'DM Sans', sans-serif; border-radius: 8px; transition: background .15s, color .15s;
+    }
+    .tag-btn:hover { background: #fff0f9; color: var(--pink); }
+    .tag-btn.active { color: var(--pink); background: #fff0f9; font-weight: 700; }
+    .tag-count {
+      background: #fff0f9; color: var(--pink); font-size: 10px;
+      padding: 1px 7px; border-radius: 20px; font-family: 'DM Mono', monospace;
+      font-weight: 700; border: 1px solid #fbcfe8;
+    }
+    .stat-row { font-size: 13px; color: var(--muted); margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .stat-val { color: var(--orange); font-weight: 700; }
+
+    /* ── POST GRID ── */
+    .post-grid { display: flex; flex-direction: column; gap: 16px; }
+    .listing-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .listing-title { font-size: 26px; font-weight: 700; color: var(--navy); letter-spacing: -0.02em; }
+    .result-count {
+      font-size: 12px; color: var(--light); font-family: 'DM Mono', monospace;
+      background: #f1f5f9; padding: 3px 10px; border-radius: 20px; border: 1px solid var(--border);
+    }
+
+    /* ── POST CARD ── */
+    .post-card {
+      background: #fff; border: 1px solid #e8edf5; border-radius: 16px; padding: 24px 26px;
+      cursor: pointer; transition: transform .2s, box-shadow .2s, border-color .2s;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05), 0 4px 20px rgba(0,0,0,0.04);
+    }
+    .post-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(236,72,153,0.12), 0 2px 8px rgba(0,0,0,0.06);
+      border-color: #fbcfe8;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .card-meta { display: flex; gap: 10px; align-items: center; }
+    .card-date { font-size: 11px; color: var(--light); font-family: 'DM Mono', monospace; }
+    .card-author { font-size: 12px; color: var(--pink); font-weight: 600; }
+    .card-title { font-size: 19px; font-weight: 700; color: var(--navy); margin-bottom: 8px; line-height: 1.35; letter-spacing: -0.02em; }
+    .card-excerpt { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 14px; }
+    .card-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .card-read-more { font-size: 12px; color: var(--orange); font-weight: 600; }
+
+    .edit-btn {
+      background: #fff7ed; color: var(--orange); border: 1px solid #fed7aa;
+      padding: 4px 12px; font-size: 11px; border-radius: 6px; cursor: pointer;
+      font-family: 'DM Sans', sans-serif; font-weight: 600; transition: background .15s;
+    }
+    .edit-btn:hover { background: #ffedd5; }
+
+    /* ── TAG PILLS ── */
+    .tag-pill {
+      background: #f0f9ff; color: #0369a1; padding: 3px 11px; border-radius: 20px;
+      font-size: 11px; font-family: 'DM Mono', monospace; font-weight: 500; cursor: pointer;
+      border: 1px solid #bae6fd; transition: background .15s;
+      display: inline-block; letter-spacing: 0.01em;
+    }
+    .tag-pill:hover { background: #e0f2fe; }
+    .tag-pill.c2 { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+    .tag-pill.c2:hover { background: #dcfce7; }
+    .tag-pill.c3 { background: #faf5ff; color: #7e22ce; border-color: #e9d5ff; }
+    .tag-pill.c3:hover { background: #f3e8ff; }
+    .tag-pill.c4 { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+    .tag-pill.c4:hover { background: #ffedd5; }
+    .tag-pill.c5 { background: #fff0f9; color: #be185d; border-color: #fbcfe8; }
+    .tag-pill.c5:hover { background: #fce7f3; }
+
+    /* ── POST VIEW ── */
+    .post-layout { max-width: 740px; margin: 0 auto; }
+    .post-meta { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+    .post-date { font-size: 12px; color: var(--light); font-family: 'DM Mono', monospace; }
+    .post-author-label { font-size: 13px; color: var(--pink); font-weight: 600; }
+    .post-title { font-size: 36px; font-weight: 800; color: var(--navy); margin-bottom: 18px; line-height: 1.2; letter-spacing: -0.03em; }
+    .post-tags { display: flex; gap: 6px; margin-bottom: 22px; flex-wrap: wrap; }
+    .post-actions { display: flex; gap: 10px; margin-bottom: 28px; }
+    .post-divider {
+      height: 2px; border: none; margin: 0 0 32px;
+      background: linear-gradient(90deg, #f97316, #ec4899, #a855f7);
+    }
+
+    /* ── PROSE ── */
+    .prose { line-height: 1.85; color: var(--slate); }
+    .prose h1 { font-size: 28px; font-weight: 800; color: var(--navy); margin: 28px 0 12px; letter-spacing: -0.025em; }
+    .prose h2 { font-size: 21px; font-weight: 700; color: var(--navy); margin: 26px 0 10px; padding-bottom: 8px; border-bottom: 2px solid #fce7f3; }
+    .prose h3 { font-size: 16px; font-weight: 700; color: var(--pink); margin: 20px 0 8px; }
+    .prose p { margin: 0 0 16px; }
+    .prose ul, .prose ol { padding-left: 24px; margin: 0 0 16px; }
+    .prose li { margin-bottom: 6px; }
+    .prose blockquote {
+      border-left: 3px solid var(--orange); padding: 10px 0 10px 18px;
+      margin: 18px 0; color: #92400e; font-style: italic;
+      background: linear-gradient(90deg, #fff7ed, transparent);
+      border-radius: 0 8px 8px 0;
+    }
+    .prose hr { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+    .prose a { color: var(--pink); text-decoration: none; font-weight: 500; }
+    .prose a:hover { text-decoration: underline; }
+    .prose code {
+      background: #fff0f9; color: #be185d; padding: 2px 7px; border-radius: 5px;
+      font-family: 'DM Mono', monospace; font-size: 0.87em; border: 1px solid #fbcfe8;
+    }
+    .prose pre {
+      background: #0f172a; border-radius: 12px; padding: 18px 20px;
+      margin: 18px 0; overflow-x: auto; position: relative;
+      box-shadow: 0 4px 24px rgba(249,115,22,0.15);
+    }
+    .prose pre code {
+      background: none; color: #e2e8f0; border: none; padding: 0;
+      font-family: 'DM Mono', monospace; font-size: 13px; line-height: 1.7;
+    }
+    .prose del { text-decoration: line-through; color: var(--light); }
+    .prose strong { font-weight: 700; color: var(--navy); }
+    .prose em { font-style: italic; }
+    .code-lang {
+      position: absolute; top: 10px; right: 14px; font-size: 10px; color: #fb923c;
+      font-family: monospace; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700;
+    }
+    /* Syntax */
+    .ch-kw { color: #f472b6; font-weight: 600; }
+    .ch-str { color: #86efac; }
+    .ch-cmt { color: #64748b; font-style: italic; }
+    .ch-num { color: #c084fc; }
+
+    /* ── EDITOR ── */
+    .editor-layout { max-width: 1100px; margin: 0 auto; }
+    .editor-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+    .editor-title { font-size: 24px; font-weight: 700; color: var(--navy); letter-spacing: -0.02em; }
+    .editor-form { display: flex; flex-direction: column; gap: 20px; }
+    .field-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 700; font-family: 'DM Mono', monospace; }
+    .form-input {
+      background: #fff; border: 1px solid var(--border); color: var(--navy);
+      padding: 9px 13px; font-size: 14px; border-radius: 9px; outline: none;
+      font-family: 'DM Sans', sans-serif; font-weight: 500;
+      transition: border-color .18s, box-shadow .18s; width: 100%;
+    }
+    .form-input:focus { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(236,72,153,0.1); }
+    .form-input::placeholder { color: #cbd5e1; }
+    textarea.form-input { resize: vertical; }
+
+    .split-editor { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; height: 420px; }
+    .split-pane { display: flex; flex-direction: column; gap: 6px; }
+    .pane-label { font-size: 11px; letter-spacing: 0.1em; color: var(--light); font-family: 'DM Mono', monospace; font-weight: 600; }
+    .md-editor {
+      flex: 1; background: #fafafa; border: 1px solid var(--border); color: var(--navy);
+      padding: 14px 16px; font-size: 13px; line-height: 1.75; border-radius: 9px;
+      font-family: 'DM Mono', monospace; outline: none; resize: none; tab-size: 2;
+      transition: border-color .18s;
+    }
+    .md-editor:focus { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(236,72,153,0.08); }
+    .md-preview {
+      flex: 1; overflow-y: auto; padding: 14px 16px; background: #fff;
+      border: 1px solid var(--border); border-radius: 9px;
+    }
+
+    /* SEO Box */
+    .seo-box {
+      background: #fff; border-radius: 12px; padding: 18px 22px;
+      border: 1px solid var(--border); box-shadow: 0 2px 12px rgba(249,115,22,0.08);
+    }
+    .seo-title { font-size: 11px; letter-spacing: 0.12em; color: var(--orange); font-family: 'DM Mono', monospace; font-weight: 700; margin-bottom: 10px; text-transform: uppercase; }
+    .seo-url { font-size: 13px; color: #16a34a; margin-bottom: 2px; font-family: 'DM Mono', monospace; }
+    .seo-headline { font-size: 18px; color: #1d4ed8; font-weight: 600; margin-bottom: 4px; letter-spacing: -0.01em; }
+    .seo-desc { font-size: 13px; color: #4b5563; line-height: 1.6; margin-bottom: 10px; }
+    .seo-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* ── NOTIFICATION ── */
+    .notif {
+      position: fixed; top: 20px; right: 20px; padding: 12px 20px;
+      border-radius: 10px; font-size: 13px; font-family: 'DM Sans', sans-serif; font-weight: 600;
+      z-index: 9999; box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+      animation: slideIn .25s ease; display: none;
+    }
+    .notif.show { display: block; }
+    .notif.success { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+    .notif.error { background: #fff5f5; color: #dc2626; border: 1px solid #fecaca; }
+    .notif.info { background: #f0f9ff; color: #0369a1; border: 1px solid #bae6fd; }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      margin-top: 60px; border-top: 1px solid var(--border);
+      background: #fff; padding: 20px 28px;
+      text-align: center;
+    }
+    .footer-text { font-size: 13px; color: var(--light); font-weight: 500; }
+    .footer-heart { color: var(--pink); font-size: 15px; }
+    .footer-name {
+      background: var(--grad); -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent; background-clip: text;
+      font-weight: 700; font-size: 14px;
+    }
+
+    .empty { color: var(--light); font-style: italic; padding: 48px 0; text-align: center; }
+    .hidden { display: none !important; }
+
+    /* Views */
+    #view-listing, #view-post, #view-editor { display: none; }
+    #view-listing.active, #view-post.active, #view-editor.active { display: block; }
+  </style>
+</head>
+<body>
+
+<!-- NOTIFICATION -->
+<div class="notif" id="notif"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a class="brand" onclick="showListing()">
+      <div class="brand-mark">✦</div>
+      <span class="brand-name">Jasmeet's Blog</span>
+    </a>
+    <nav class="nav">
+      <button class="btn-ghost hidden" id="btn-back" onclick="showListing()">← All Posts</button>
+      <button class="btn-primary" onclick="showEditor(null)">+ New Post</button>
+    </nav>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main>
+
+  <!-- ── LISTING VIEW ── -->
+  <div id="view-listing" class="active">
+    <div class="listing-layout">
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="side-section">
+          <div class="side-title">Search</div>
+          <input class="search-input" placeholder="Search posts…" id="search-input" oninput="renderCards()"/>
+        </div>
+        <div class="side-section">
+          <div class="side-title">Tags</div>
+          <div id="tag-list"></div>
+        </div>
+        <div class="side-section">
+          <div class="side-title">Stats</div>
+          <div class="stat-row">Posts <span class="stat-val" id="stat-posts">0</span></div>
+          <div class="stat-row">Tags <span class="stat-val" id="stat-tags">0</span></div>
+        </div>
+      </aside>
+
+      <!-- Cards -->
+      <section class="post-grid">
+        <div class="listing-header">
+          <h1 class="listing-title" id="listing-title">All Posts</h1>
+          <span class="result-count" id="result-count">0 posts</span>
+        </div>
+        <div id="cards-container"></div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ── POST VIEW ── -->
+  <div id="view-post">
+    <div class="post-layout">
+      <div class="post-meta">
+        <span class="post-date" id="post-date"></span>
+        <span class="post-author-label" id="post-author"></span>
+      </div>
+      <h1 class="post-title" id="post-title"></h1>
+      <div class="post-tags" id="post-tags"></div>
+      <div class="post-actions">
+        <button class="btn-ghost" onclick="showEditorForCurrent()">Edit Post</button>
+        <button class="btn-danger" onclick="deleteCurrentPost()">Delete</button>
+      </div>
+      <hr class="post-divider"/>
+      <div class="prose" id="post-content"></div>
+    </div>
+  </div>
+
+  <!-- ── EDITOR VIEW ── -->
+  <div id="view-editor">
+    <div class="editor-layout">
+      <div class="editor-header">
+        <h2 class="editor-title" id="editor-title">New Post</h2>
+        <div style="display:flex;gap:10px;">
+          <button class="btn-ghost" onclick="showListing()">Cancel</button>
+          <button class="btn-primary" onclick="savePost()" id="btn-save">Publish</button>
+        </div>
+      </div>
+      <div class="editor-form">
+        <div class="field-group">
+          <label>Title *</label>
+          <input class="form-input" id="f-title" placeholder="Your post title" oninput="updatePreview()"/>
+        </div>
+        <div class="form-row">
+          <div class="field-group">
+            <label>Slug</label>
+            <input class="form-input" id="f-slug" placeholder="auto-generated-from-title"/>
+          </div>
+          <div class="field-group">
+            <label>Author</label>
+            <input class="form-input" id="f-author" placeholder="Your name"/>
+          </div>
+          <div class="field-group">
+            <label>Date</label>
+            <input class="form-input" type="date" id="f-date"/>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Tags (comma-separated)</label>
+          <input class="form-input" id="f-tags" placeholder="Web Dev, Tutorial, JavaScript" oninput="updatePreview()"/>
+        </div>
+        <div class="field-group">
+          <label>Excerpt</label>
+          <textarea class="form-input" id="f-excerpt" rows="2" placeholder="A short summary of your post" oninput="updatePreview()"></textarea>
+        </div>
+        <div class="field-group">
+          <label>Content (Markdown) *</label>
+          <div class="split-editor">
+            <div class="split-pane">
+              <div class="pane-label">✏️ Editor</div>
+              <textarea class="md-editor" id="f-content" oninput="updatePreview()"></textarea>
+            </div>
+            <div class="split-pane">
+              <div class="pane-label">👁 Preview</div>
+              <div class="md-preview prose" id="md-preview-pane"></div>
+            </div>
+          </div>
+        </div>
+        <!-- SEO Preview -->
+        <div class="seo-box">
+          <div class="seo-title">🔍 SEO Preview</div>
+          <div class="seo-url" id="seo-url">https://myblog.com/post-slug</div>
+          <div class="seo-headline" id="seo-headline">Post Title</div>
+          <div class="seo-desc" id="seo-desc">Post excerpt will appear here in search results.</div>
+          <div class="seo-tags" id="seo-tags-preview"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-text">
+    Built with <span class="footer-heart">♥</span> by
+    <span class="footer-name">Jasmeet Kaur</span>
+  </span>
+</footer>
+
+<script>
+// ─── DATA ────────────────────────────────────────────────────────────────────
+let posts = [
+  {
+    id: 1,
+    title: "I Tried to Learn Coding Like They Do in Movies. It Did Not Go Well.",
+    slug: "coding-like-movies",
+    date: "2026-03-18",
+    author: "Harman",
+    tags: ["Life", "Funny", "Coding"],
+    excerpt: "You know that scene where the hacker types furiously and green text flies across a black screen? Yeah. That is not what happened to me.",
+    content: `## The Dream vs. The Reality
+
+So I watched *The Social Network* for the third time and thought — yes. YES. I too will become a genius programmer overnight. I will wear a hoodie. I will type very fast. I will change the world.
+
+I opened my laptop at 11 PM feeling like a main character.
+
+By 11:07 PM I had already Googled "why is my code not working" four times.
+
+---
+
+## Things Movies Lied to Me About
+
+- **Hackers type at 300 words per minute** — I type with two fingers and have to look at the keyboard
+- **Errors are solved in 10 seconds** — I spent 45 minutes on a missing *semicolon* last Tuesday
+- **The screen always looks cool** — Mine mostly shows Stack Overflow and a lot of red text
+- **There is dramatic music** — The only music in my room is my fan and me sighing
+
+> "It's not a bug, it's a feature." — Every developer who introduced a bug
+
+---
+
+## The Moment I Knew Movies Were Lying
+
+There is a scene in every tech movie where someone goes *"I'm in"* and everything just works.
+
+I have never once in my life said *"I'm in."*
+
+I have said:
+1. "Why is this not working"
+2. "It was working YESTERDAY"
+3. "I changed nothing and now everything is broken"
+4. "Okay I will just restart and see"
+
+---
+
+## But Here Is the Thing
+
+Even though it is nothing like the movies — I actually love it? There is something deeply satisfying about staring at broken code for an hour and then fixing one tiny thing and it WORKS.
+
+\`\`\`javascript
+// Me at 11 PM
+const x = doTheThing(stuff, moreStuff, ???);
+
+// Me at 9 AM reading this
+console.log("who wrote this. why. what is stuff.");
+\`\`\`
+
+Anyway. 10/10 would recommend learning to code. Just maybe watch fewer movies about it first.`
+  },
+  {
+    id: 2,
+    title: "Ranking Every Type of 'I'll Do It Tomorrow' I Have Ever Said",
+    slug: "ranking-procrastination-types",
+    date: "2026-03-12",
+    author: "Jasmeet Kaur",
+    tags: ["Life", "Funny", "Relatable"],
+    excerpt: "A completely serious and very scientific ranking of all the different flavours of procrastination I have personally invented.",
+    content: `## A Scientific Study (By Me, About Me)
+
+I am a very productive person. I have lots of plans. I make to-do lists. I set reminders. I buy planners.
+
+I also have not completed a single task on time since approximately 2019.
+
+So today I am ranking the different types of *"I'll do it tomorrow"* that I use, from least delusional to absolutely unhinged.
+
+---
+
+## Tier List
+
+### 😇 Tier 1 — Almost Reasonable
+**"I'll start after this episode."**
+Classic. Respectable even. The episode ends, there are only 6 more in the season, and suddenly it is 2 AM. But the INTENTION was there.
+
+### 😅 Tier 2 — A Little Concerning
+**"I work better under pressure anyway."**
+This is a lie I have been telling myself since school. There is no evidence. The pressure does not help. I just like the chaos apparently.
+
+### 😬 Tier 3 — Getting Weird
+**"Let me just clean my room first."**
+I have never cleaned my room more than when I have an assignment due. My desk was SPOTLESS during exam week. Suspicious.
+
+### 🤯 Tier 4 — Fully Unhinged
+**"I'll do it after I reorganize my phone apps."**
+There is no tomorrow where reorganizing your apps was the right call. And yet.
+
+---
+
+## What I Have Learned
+
+\`\`\`python
+productivity = good_intentions - distractions - "just 5 more minutes"
+# Output: always negative
+\`\`\`
+
+The funny thing is I ALWAYS finish things. Maybe 3 hours before the deadline in a panic, but I finish them. So maybe this is just my process?
+
+> "Deadlines are just suggestions." — Me, before panicking at the deadline
+
+Anyway I was supposed to finish three other things today but I wrote this blog post instead. So. Here we are. 😌`
+  },
+  {
+    id: 3,
+    title: "SEO Strategies for Developer Blogs",
+    slug: "seo-for-dev-blogs",
+    date: "2026-03-05",
+    author: "Rohit Verma",
+    tags: ["SEO", "Web Dev", "Strategy"],
+    excerpt: "Practical SEO tactics specifically tailored for technical and developer-focused blog content.",
+    content: `## SEO Isn't Magic — It's Structure
+
+Good SEO comes down to helping search engines understand your content. For developer blogs, this means clean HTML, fast load times, and **well-structured metadata**.
+
+---
+
+## The Essential Meta Tags
+
+\`\`\`html
+<head>
+  <title>Your Post Title | Blog Name</title>
+  <meta name="description" content="A compelling 155-char summary." />
+  <meta property="og:title" content="Your Post Title" />
+  <meta property="og:image" content="/og-image.png" />
+  <link rel="canonical" href="https://yourblog.com/post-slug" />
+</head>
+\`\`\`
+
+## Core Principles
+
+- **One H1 per page** — your post title
+- **Descriptive slugs** — \`/seo-for-dev-blogs\` not \`/post-3\`
+- **Alt text on images** — accessibility + SEO
+- **Internal linking** — connect related posts
+
+---
+
+## Schema Markup
+
+\`\`\`json
+{
+  "@type": "BlogPosting",
+  "headline": "SEO Strategies for Developer Blogs",
+  "author": { "name": "Rohit Verma" },
+  "datePublished": "2026-03-05"
+}
+\`\`\`
+
+> Core Web Vitals now directly influence rankings. Prioritize performance.`
+  }
+];
+
+let activeTag = null;
+let currentPostId = null;
+let editingId = null;
+
+// ─── MARKDOWN PARSER ─────────────────────────────────────────────────────────
+function escapeHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function highlight(code, lang) {
+  let h = escapeHtml(code);
+  h = h.replace(/(\/\/.*|\/\*[\s\S]*?\*\/)/g, '<span class="ch-cmt">$1</span>');
+  h = h.replace(/(["'`])((?:\\.|(?!\1)[^\\])*?)\1/g, '<span class="ch-str">$1$2$1</span>');
+  h = h.replace(/\b(const|let|var|function|return|if|else|for|while|import|export|default|class|new|this|async|await|from|of|in|true|false|null|undefined|def|print|type)\b/g, '<span class="ch-kw">$1</span>');
+  h = h.replace(/\b(\d+\.?\d*)\b/g, '<span class="ch-num">$1</span>');
+  return h;
+}
+
+function inlineMd(text) {
+  return text
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/`(.+?)`/g, '<code>$1</code>')
+    .replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2" target="_blank">$1</a>')
+    .replace(/~~(.+?)~~/g, '<del>$1</del>');
+}
+
+function parseMd(md) {
+  const lines = md.split('\n');
+  let html = '', i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+    if (line.startsWith('```')) {
+      const lang = line.slice(3).trim() || 'text';
+      let code = ''; i++;
+      while (i < lines.length && !lines[i].startsWith('```')) { code += lines[i] + '\n'; i++; }
+      html += `<pre><div class="code-lang">${lang}</div><code>${highlight(code.trimEnd(), lang)}</code></pre>`;
+      i++; continue;
+    }
+    if (/^#{1,6}\s/.test(line)) {
+      const lvl = line.match(/^(#+)/)[1].length;
+      html += `<h${lvl}>${inlineMd(line.replace(/^#+\s/, ''))}</h${lvl}>`;
+      i++; continue;
+    }
+    if (/^---+$/.test(line.trim())) { html += '<hr/>'; i++; continue; }
+    if (line.startsWith('> ')) {
+      html += `<blockquote>${inlineMd(line.slice(2))}</blockquote>`;
+      i++; continue;
+    }
+    if (/^[-*]\s/.test(line)) {
+      html += '<ul>';
+      while (i < lines.length && /^[-*]\s/.test(lines[i])) {
+        html += `<li>${inlineMd(lines[i].slice(2))}</li>`; i++;
+      }
+      html += '</ul>'; continue;
+    }
+    if (/^\d+\.\s/.test(line)) {
+      html += '<ol>';
+      while (i < lines.length && /^\d+\.\s/.test(lines[i])) {
+        html += `<li>${inlineMd(lines[i].replace(/^\d+\.\s/, ''))}</li>`; i++;
+      }
+      html += '</ol>'; continue;
+    }
+    if (line.trim()) html += `<p>${inlineMd(line)}</p>`;
+    i++;
+  }
+  return html;
+}
+
+// ─── HELPERS ─────────────────────────────────────────────────────────────────
+function formatDate(d) {
+  return new Date(d).toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+}
+
+function tagColor(i) {
+  const colors = ['', 'c2', 'c3', 'c4', 'c5'];
+  return colors[i % colors.length];
+}
+
+function allTags() {
+  return [...new Set(posts.flatMap(p => p.tags))].sort();
+}
+
+function notify(msg, type='success') {
+  const el = document.getElementById('notif');
+  el.textContent = msg;
+  el.className = `notif ${type} show`;
+  setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+// ─── VIEWS ───────────────────────────────────────────────────────────────────
+function setView(v) {
+  document.querySelectorAll('#view-listing, #view-post, #view-editor').forEach(el => el.classList.remove('active'));
+  document.getElementById('view-' + v).classList.add('active');
+  document.getElementById('btn-back').classList.toggle('hidden', v === 'listing');
+  window.scrollTo(0, 0);
+}
+
+function showListing() {
+  setView('listing');
+  renderSidebar();
+  renderCards();
+}
+
+function showPost(id) {
+  currentPostId = id;
+  const post = posts.find(p => p.id === id);
+  if (!post) return;
+  document.getElementById('post-date').textContent = formatDate(post.date);
+  document.getElementById('post-author').textContent = 'by ' + post.author;
+  document.getElementById('post-title').textContent = post.title;
+  document.getElementById('post-content').innerHTML = parseMd(post.content);
+  const tagsEl = document.getElementById('post-tags');
+  tagsEl.innerHTML = post.tags.map((t,i) => `<span class="tag-pill ${tagColor(i)}" onclick="filterTag('${t}')">${t}</span>`).join('');
+  setView('post');
+}
+
+function showEditor(id) {
+  editingId = id;
+  const isNew = id === null;
+  document.getElementById('editor-title').textContent = isNew ? 'New Post' : 'Edit Post';
+  document.getElementById('btn-save').textContent = isNew ? 'Publish' : 'Save Changes';
+
+  if (isNew) {
+    document.getElementById('f-title').value = '';
+    document.getElementById('f-slug').value = '';
+    document.getElementById('f-author').value = '';
+    document.getElementById('f-date').value = new Date().toISOString().slice(0,10);
+    document.getElementById('f-tags').value = '';
+    document.getElementById('f-excerpt').value = '';
+    document.getElementById('f-content').value = '## New Post\n\nStart writing here...';
+  } else {
+    const post = posts.find(p => p.id === id);
+    document.getElementById('f-title').value = post.title;
+    document.getElementById('f-slug').value = post.slug;
+    document.getElementById('f-author').value = post.author;
+    document.getElementById('f-date').value = post.date;
+    document.getElementById('f-tags').value = post.tags.join(', ');
+    document.getElementById('f-excerpt').value = post.excerpt;
+    document.getElementById('f-content').value = post.content;
+  }
+  updatePreview();
+  setView('editor');
+}
+
+function showEditorForCurrent() { showEditor(currentPostId); }
+
+// ─── RENDER ──────────────────────────────────────────────────────────────────
+function renderSidebar() {
+  const tags = allTags();
+  const tagList = document.getElementById('tag-list');
+  tagList.innerHTML = `
+    <button class="tag-btn ${activeTag === null ? 'active' : ''}" onclick="filterTag(null)">
+      All Posts <span class="tag-count">${posts.length}</span>
+    </button>
+    ${tags.map(t => `
+      <button class="tag-btn ${activeTag === t ? 'active' : ''}" onclick="filterTag('${t}')">
+        ${t} <span class="tag-count">${posts.filter(p=>p.tags.includes(t)).length}</span>
+      </button>`).join('')}
+  `;
+  document.getElementById('stat-posts').textContent = posts.length;
+  document.getElementById('stat-tags').textContent = tags.length;
+}
+
+function renderCards() {
+  const query = document.getElementById('search-input').value.toLowerCase();
+  const filtered = posts.filter(p => {
+    const matchTag = activeTag ? p.tags.includes(activeTag) : true;
+    const matchSearch = query
+      ? p.title.toLowerCase().includes(query) || p.excerpt.toLowerCase().includes(query) || p.tags.some(t => t.toLowerCase().includes(query))
+      : true;
+    return matchTag && matchSearch;
+  });
+
+  document.getElementById('listing-title').textContent = activeTag ? '#' + activeTag : 'All Posts';
+  document.getElementById('result-count').textContent = `${filtered.length} post${filtered.length !== 1 ? 's' : ''}`;
+
+  const container = document.getElementById('cards-container');
+  if (filtered.length === 0) {
+    container.innerHTML = '<div class="empty">No posts found. Try a different search or tag.</div>';
+    return;
+  }
+  container.innerHTML = filtered.map(post => `
+    <div class="post-card" onclick="showPost(${post.id})">
+      <div class="card-top">
+        <div class="card-meta">
+          <span class="card-date">${formatDate(post.date)}</span>
+          <span class="card-author">by ${post.author}</span>
+        </div>
+        <button class="edit-btn" onclick="event.stopPropagation(); showEditor(${post.id})">Edit</button>
+      </div>
+      <div class="card-title">${post.title}</div>
+      <div class="card-excerpt">${post.excerpt}</div>
+      <div class="card-tags">
+        ${post.tags.map((t,i) => `<span class="tag-pill ${tagColor(i)}" onclick="event.stopPropagation(); filterTag('${t}')">${t}</span>`).join('')}
+      </div>
+      <div class="card-read-more">Read post →</div>
+    </div>
+  `).join('');
+}
+
+function filterTag(tag) {
+  activeTag = tag;
+  showListing();
+}
+
+// ─── EDITOR LOGIC ────────────────────────────────────────────────────────────
+function updatePreview() {
+  const content = document.getElementById('f-content').value;
+  document.getElementById('md-preview-pane').innerHTML = parseMd(content);
+
+  const title = document.getElementById('f-title').value;
+  const slug = document.getElementById('f-slug').value || title.toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9-]/g,'');
+  const excerpt = document.getElementById('f-excerpt').value;
+  const tagsRaw = document.getElementById('f-tags').value;
+  const tags = tagsRaw.split(',').map(t=>t.trim()).filter(Boolean);
+
+  document.getElementById('seo-url').textContent = 'https://myblog.com/' + (slug || 'post-slug');
+  document.getElementById('seo-headline').textContent = title || 'Post Title';
+  document.getElementById('seo-desc').textContent = excerpt || 'Post excerpt will appear here in search results.';
+  document.getElementById('seo-tags-preview').innerHTML = tags.map((t,i) => `<span class="tag-pill ${tagColor(i)}">${t}</span>`).join('');
+}
+
+function savePost() {
+  const title = document.getElementById('f-title').value.trim();
+  const content = document.getElementById('f-content').value.trim();
+  if (!title || !content) { notify('Title and content are required.', 'error'); return; }
+
+  const slug = (document.getElementById('f-slug').value.trim() || title.toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9-]/g,''));
+  const tags = document.getElementById('f-tags').value.split(',').map(t=>t.trim()).filter(Boolean);
+
+  const post = {
+    id: editingId || Date.now(),
+    title,
+    slug,
+    author: document.getElementById('f-author').value.trim() || 'Anonymous',
+    date: document.getElementById('f-date').value || new Date().toISOString().slice(0,10),
+    tags,
+    excerpt: document.getElementById('f-excerpt').value.trim(),
+    content,
+  };
+
+  if (editingId === null) {
+    posts.unshift(post);
+    notify('Post published! 🎉');
+  } else {
+    posts = posts.map(p => p.id === editingId ? post : p);
+    notify('Post updated!');
+  }
+  showListing();
+}
+
+function deleteCurrentPost() {
+  if (!confirm('Delete this post? This cannot be undone.')) return;
+  posts = posts.filter(p => p.id !== currentPostId);
+  notify('Post deleted.', 'info');
+  showListing();
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+showListing();
+</script>
+</body>
+</html>
